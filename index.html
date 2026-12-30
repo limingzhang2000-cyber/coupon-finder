@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>券毛毛 · 全网查优惠券</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --red:#ff3b30;--orange:#ff7a18;--pink:#ff4d7e;--gold:#ffb800;
+    --ink:#2b2118;--muted:#8a7a6d;--bg:#fff6ec;--card:#fff;--line:#ffe3c2;
+    --green:#0aa65a;--shadow:0 10px 30px rgba(255,90,0,.14);
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+  /* 头部 */
+  header{background:linear-gradient(135deg,#ff3b30,#ff7a18 55%,#ffb800);color:#fff;padding:22px 0 64px;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+  header::before,header::after{content:"🧧";position:absolute;font-size:64px;opacity:.22;animation:float 5s ease-in-out infinite}
+  header::before{right:18px;top:8px}
+  header::after{content:"🎟️";right:86px;top:64px;font-size:40px;animation-delay:1.2s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+  .logo{font-size:32px;font-weight:900;letter-spacing:1px}
+  .logo small{font-size:12px;font-weight:600;background:rgba(255,255,255,.25);padding:3px 9px;border-radius:99px;vertical-align:middle;margin-left:8px;letter-spacing:0}
+  .slogan{margin-top:6px;font-size:15px;opacity:.95}
+  .steps{display:flex;gap:8px;margin-top:16px}
+  .steps div{flex:1;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:9px 6px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.5}
+  .steps b{display:block;font-size:17px}
+  /* 搜索卡 */
+  .search-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:16px;margin-top:-46px;position:relative;z-index:2}
+  .tabs{display:flex;background:#fff1e0;border-radius:14px;padding:4px;margin-bottom:12px}
+  .tabs button{flex:1;border:0;background:transparent;padding:10px 0;font-size:15px;font-weight:800;color:var(--muted);border-radius:11px;cursor:pointer}
+  .tabs button.on{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff;box-shadow:0 6px 14px rgba(255,80,0,.35)}
+  .search-row{display:flex;gap:9px}
+  .search-row input{flex:1;min-width:0;border:2px solid var(--line);border-radius:15px;padding:14px 13px;font-size:15px;outline:none;background:#fffaf4}
+  .search-row input:focus{border-color:var(--orange)}
+  .big-btn{border:0;border-radius:15px;padding:0 20px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--red),var(--orange));cursor:pointer;box-shadow:0 8px 18px rgba(255,80,0,.35)}
+  .big-btn:active{transform:scale(.97)}
+  .hot{margin-top:12px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .hot button{border:1px solid var(--line);background:#fffaf4;border-radius:99px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .parse-result{display:none;margin-top:13px;background:#eafff3;border:1.5px dashed var(--green);border-radius:15px;padding:13px 14px;font-size:14px;line-height:1.65}
+  .parse-result.show{display:block;animation:pop .35s ease}
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+  .parse-result b{color:var(--green)}
+  /* 外卖 */
+  .sec-title{font-size:19px;font-weight:900;margin:24px 2px 12px;display:flex;align-items:center;gap:8px}
+  .sec-title span{font-size:12px;color:var(--muted);font-weight:600}
+  .countdown{margin-left:auto;font-size:12px;background:#2b2118;color:#ffd76a;padding:4px 10px;border-radius:99px;font-weight:800}
+  .takeout{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .tk{border-radius:20px;padding:16px;color:#fff;position:relative;overflow:hidden;cursor:pointer;border:0;text-align:left;font-family:inherit}
+  .tk:active{transform:scale(.98)}
+  .tk.meituan{background:linear-gradient(135deg,#ffb800,#ff8a00)}
+  .tk.eleme{background:linear-gradient(135deg,#0aa0ff,#0066ff)}
+  .tk .brand{font-size:16px;font-weight:900}
+  .tk .amt{font-size:30px;font-weight:900;margin:6px 0 2px}
+  .tk .amt small{font-size:14px}
+  .tk .desc{font-size:12.5px;opacity:.92}
+  .tk .go{margin-top:11px;display:inline-block;background:#fff;color:var(--ink);font-size:13px;font-weight:900;padding:6px 13px;border-radius:99px}
+  .tk::after{content:"🍔";position:absolute;right:8px;bottom:2px;font-size:44px;opacity:.35}
+  .tk.eleme::after{content:"🍜"}
+  /* 筛选 */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sort-row{display:flex;align-items:center;gap:8px;margin:2px 2px 12px;font-size:13px;color:var(--muted)}
+  .sort-row select{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--ink);outline:none}
+  /* 商品卡 */
+  .goods{display:flex;flex-direction:column;gap:12px}
+  .item{background:var(--card);border-radius:20px;padding:13px;display:flex;gap:13px;box-shadow:0 4px 16px rgba(120,60,0,.07);animation:pop .3s ease}
+  .thumb{width:92px;height:92px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative}
+  .thumb i{position:absolute;left:0;top:0;font-style:normal;font-size:10.5px;font-weight:900;color:#fff;padding:3px 7px;border-radius:16px 0 10px 0}
+  .info{flex:1;min-width:0;display:flex;flex-direction:column}
+  .title{font-size:15px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{font-size:12px;color:var(--muted);margin-top:4px}
+  .tags{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:7px;background:#fff1e0;color:#d95d00}
+  .tag.green{background:#eafff3;color:var(--green)}
+  .price-row{margin-top:auto;padding-top:8px;display:flex;align-items:flex-end;gap:8px}
+  .final{font-size:23px;font-weight:900;color:var(--red);line-height:1}
+  .final small{font-size:13px}
+  .orig{font-size:13px;color:var(--muted);text-decoration:line-through}
+  .claim{margin-left:auto;border:0;border-radius:13px;padding:11px 15px;font-size:14.5px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--red),var(--pink));cursor:pointer;box-shadow:0 7px 15px rgba(255,60,90,.32);flex:none}
+  .claim:active{transform:scale(.95)}
+  .coupon-line{font-size:12.5px;color:#d95d00;font-weight:700;margin-top:5px}
+  .empty{text-align:center;padding:44px 20px;color:var(--muted);background:#fff;border-radius:20px;line-height:2}
+  .empty button{border:0;background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;font-weight:800;cursor:pointer;font-size:14px}
+  /* 账本 */
+  .ledger{background:linear-gradient(135deg,#2b2118,#4a3421);color:#fff;border-radius:22px;padding:19px;margin-top:26px;position:relative;overflow:hidden}
+  .ledger::after{content:"🐱";position:absolute;right:12px;bottom:-6px;font-size:58px;opacity:.3}
+  .ledger h3{font-size:16px}
+  .ledger .nums{display:flex;gap:12px;margin-top:14px}
+  .ledger .num{flex:1;background:rgba(255,255,255,.1);border-radius:15px;padding:12px;text-align:center}
+  .ledger .num b{display:block;font-size:22px;color:#ffd76a}
+  .ledger .num span{font-size:12px;opacity:.85}
+  .share-btn{margin-top:15px;width:100%;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--orange));color:#4a2400;cursor:pointer;position:relative;z-index:1}
+  .note{font-size:12px;color:var(--muted);line-height:1.8;text-align:center;margin-top:20px;padding:0 10px}
+  /* 弹窗 */
+  .mask{display:none;position:fixed;inset:0;background:rgba(30,15,0,.55);z-index:50;align-items:flex-end;justify-content:center}
+  .mask.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:24px 20px calc(22px + env(safe-area-inset-bottom));animation:up .3s ease;text-align:center}
+  @keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+  .sheet .big-emoji{font-size:52px}
+  .sheet h3{font-size:19px;margin:8px 0 6px}
+  .sheet p{font-size:14px;color:var(--muted);line-height:1.7}
+  .code{margin:16px 0;background:#fff6ec;border:1.5px dashed var(--orange);border-radius:15px;padding:15px;font-size:16px;font-weight:900;letter-spacing:.5px;word-break:break-all}
+  .sheet .row{display:flex;gap:10px}
+  .sheet .row button{flex:1;border-radius:14px;padding:14px;font-size:15px;font-weight:900;cursor:pointer;border:0}
+  .btn-main{background:linear-gradient(90deg,var(--red),var(--orange));color:#fff}
+  .btn-ghost{background:#fff1e0;color:var(--ink)}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,80px);background:#2b2118;color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:700;z-index:99;transition:.3s;opacity:0;max-width:88vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  /* v2 打磨新增 */
+  .skin-row{display:flex;align-items:center;gap:8px;margin:16px 2px 0;font-size:13px;color:var(--muted);font-weight:700}
+  .skin-row button{border:2px solid transparent;width:30px;height:30px;border-radius:50%;cursor:pointer;padding:0}
+  .skin-row button.on{border-color:var(--ink);transform:scale(1.12)}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .quick button{background:var(--card);border:0;border-radius:17px;padding:14px 4px;font-size:14px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(120,60,0,.08);font-family:inherit;line-height:1.6}
+  .quick button:active{transform:scale(.96)}
+  .quick b{display:block;font-size:24px}
+  .quick button.on{background:var(--ink);color:#fff}
+  .seckill{display:flex;gap:11px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+  .seckill::-webkit-scrollbar{display:none}
+  .sk{flex:none;width:132px;background:var(--card);border-radius:18px;padding:12px;box-shadow:0 4px 14px rgba(120,60,0,.08);cursor:pointer;border:0;text-align:left;font-family:inherit;color:var(--ink)}
+  .sk .e{font-size:38px;text-align:center;background:#fff6ec;border-radius:13px;padding:10px 0}
+  .sk .t{font-size:12.5px;font-weight:700;line-height:1.45;margin-top:8px;height:36px;overflow:hidden}
+  .sk .pr{color:var(--red);font-weight:900;font-size:17px;margin-top:4px}
+  .sk .pr s{color:var(--muted);font-size:12px;font-weight:400}
+  .sk .off{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:2px 7px;border-radius:6px;margin-top:5px}
+  .mini-actions{display:flex;gap:7px;margin-top:8px}
+  .mini-actions button{flex:1;border:1.5px solid var(--line);background:#fffaf4;border-radius:10px;padding:7px 0;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink);font-family:inherit}
+  .mini-actions button:active{transform:scale(.95)}
+  .brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .brand{background:var(--card);border:0;border-radius:18px;padding:15px 6px;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(120,60,0,.08);font-family:inherit;color:var(--ink);line-height:1.55}
+  .brand:active{transform:scale(.96)}
+  .brand b{display:block;font-size:30px}
+  .brand .bn{font-size:14px;font-weight:900}
+  .brand .bd{font-size:12px;color:var(--red);font-weight:800}
+  .tool-card{background:var(--card);border-radius:20px;padding:17px;box-shadow:0 4px 16px rgba(120,60,0,.07)}
+  .calc-presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .calc-presets button{border:1.5px solid var(--line);background:#fffaf4;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink)}
+  .calc-row{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;flex-wrap:wrap}
+  .calc-row input{width:72px;border:2px solid var(--line);border-radius:11px;padding:10px 8px;font-size:15px;text-align:center;outline:none;background:#fffaf4;color:var(--ink)}
+  .calc-result{display:none;margin-top:13px;background:#fff6ec;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.75}
+  .calc-result.show{display:block}
+  .calc-result button{border:0;background:var(--ink);color:#fff;border-radius:9px;padding:5px 11px;font-size:12.5px;font-weight:800;cursor:pointer;margin:3px 4px 0 0}
+  .wallet-item{display:flex;align-items:center;gap:11px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:9px;box-shadow:0 4px 14px rgba(120,60,0,.07)}
+  .wallet-item .we{font-size:28px}
+  .wallet-item .wi{flex:1;min-width:0}
+  .wallet-item .wt{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wallet-item .wd{font-size:12px;color:var(--muted);margin-top:2px}
+  .wallet-item button{border:0;border-radius:11px;padding:9px 13px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(90deg,var(--red),var(--orange));cursor:pointer;flex:none}
+  .wallet-empty{text-align:center;color:var(--muted);background:var(--card);border-radius:16px;padding:22px;font-size:14px;line-height:1.8}
+  .signin-row{display:flex;gap:10px;margin-top:15px;position:relative;z-index:1}
+  .signin-row button{flex:1;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+  #signinBtn{background:rgba(255,255,255,.14);color:#ffd76a;border:1.5px solid rgba(255,215,106,.5)}
+  #posterBtn{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+  .detail-body{text-align:left;font-size:14px;line-height:1.75}
+  .detail-body h4{font-size:15px;margin:12px 0 6px}
+  .cmp-row{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;background:#fff6ec;margin-bottom:7px;font-size:14px}
+  .cmp-row.best{background:#eafff3;border:1.5px solid var(--green)}
+  .cmp-row .cp{margin-left:auto;font-weight:900;color:var(--red);font-size:16px}
+  .score-bar{height:12px;background:#ffe3c2;border-radius:99px;overflow:hidden;margin:6px 0}
+  .score-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px}
+  .poster-img{width:100%;border-radius:16px;box-shadow:var(--shadow)}
+  body[data-skin="green"]{--red:#0aa65a;--orange:#22c55e;--pink:#14b8a6;--bg:#ecfdf3;--line:#bbf0d2}
+  body[data-skin="green"] header{background:linear-gradient(135deg,#059669,#22c55e 55%,#a3e635)}
+  body[data-skin="purple"]{--red:#7c3aed;--orange:#a855f7;--pink:#ec4899;--bg:#f5f0ff;--line:#e3d4ff}
+  body[data-skin="purple"] header{background:linear-gradient(135deg,#6d28d9,#a855f7 55%,#ec4899)}
+  body[data-skin="dark"]{--bg:#17141f;--card:#262033;--ink:#f5efff;--muted:#a79fc0;--line:#3d3554}
+  body[data-skin="dark"] header{background:linear-gradient(135deg,#312e81,#7c3aed 55%,#db2777)}
+  body[data-skin="dark"] .chips button,body[data-skin="dark"] .sort-row select,body[data-skin="dark"] .sheet{background:#262033;color:#f5efff}
+  body[data-skin="dark"] .search-row input,body[data-skin="dark"] .calc-row input{background:#1d1829;color:#f5efff}
+  body[data-skin="dark"] .mini-actions button,body[data-skin="dark"] .hot button,body[data-skin="dark"] .calc-presets button{background:#1d1829;color:#f5efff}
+  body[data-skin="dark"] .sk .e,body[data-skin="dark"] .calc-result,body[data-skin="dark"] .cmp-row,body[data-skin="dark"] .code{background:#1d1829}
+  body[data-skin="dark"] .empty{background:#262033}
+
+  /* v3 新增 */
+  .mini-actions{flex-wrap:wrap}
+  .mini-actions button{flex:1 1 42%}
+  .voice-row{display:flex;gap:9px;margin-top:12px}
+  .voice-row button{flex:1;border:1.5px solid var(--line);background:#fffaf4;border-radius:13px;padding:11px 0;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);font-family:inherit}
+  .voice-row button:active{transform:scale(.97)}
+  .photo-result{display:none;margin-top:12px;background:#f5f0ff;border:1.5px dashed #a855f7;border-radius:15px;padding:12px;font-size:14px;line-height:1.7;color:var(--ink)}
+  .photo-result.show{display:block}
+  .photo-result img{width:100%;max-height:190px;object-fit:cover;border-radius:11px;margin-bottom:9px}
+  .photo-result button{border:0;border-radius:10px;padding:8px 14px;font-weight:900;color:#fff;background:linear-gradient(90deg,#7c3aed,#ec4899);cursor:pointer;margin-top:7px}
+  body[data-skin="dark"] .voice-row button{background:#1d1829;color:#f5efff}
+  .task-progress{height:13px;background:#ffe3c2;border-radius:99px;overflow:hidden;margin:4px 0 13px}
+  .task-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .5s ease}
+  .task-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .task-row:last-child{border-bottom:0}
+  .task-row .st{width:27px;height:27px;flex:none;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;background:#fffaf4}
+  .task-row.done .st{background:var(--green);border-color:var(--green);color:#fff}
+  .task-row.done .tl{color:var(--muted);text-decoration:line-through}
+  .task-row .rw{margin-left:auto;font-size:12.5px;font-weight:900;color:#d95d00;background:#fff1e0;padding:4px 10px;border-radius:99px;flex:none}
+  .cart-total{font-size:14.5px;line-height:1.9;margin-top:6px}
+  .cart-total b{color:var(--red);font-size:19px}
+  .cart-btns{display:flex;gap:10px;margin-top:12px}
+  .cart-btns button{flex:1;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+  .promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .promo{border-radius:18px;padding:15px;color:#fff;line-height:1.6;position:relative;overflow:hidden}
+  .promo .pe{font-size:30px}
+  .promo .pn{font-size:16px;font-weight:900}
+  .promo .pd{font-size:12.5px;opacity:.92}
+  .promo .days{position:absolute;right:11px;top:11px;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:900}
+  .mall-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mall-item{background:#fffaf4;border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center;line-height:1.6}
+  body[data-skin="dark"] .mall-item{background:#1d1829}
+  .mall-item b{font-size:28px;display:block}
+  .mall-item .mn{font-weight:900;font-size:14.5px}
+  .mall-item button{margin-top:8px;border:0;border-radius:10px;padding:8px 16px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(90deg,var(--orange),var(--gold));cursor:pointer}
+  .wheel-wrap{text-align:center;padding:6px 0 2px}
+  .wheel-box{position:relative;width:248px;height:248px;margin:14px auto 6px}
+  .wheel{width:100%;height:100%;border-radius:50%;border:9px solid #fff;box-shadow:0 12px 30px rgba(255,90,0,.3);
+    background:conic-gradient(#ff3b30 0 60deg,#ffb800 60deg 120deg,#22c55e 120deg 180deg,#0aa0ff 180deg 240deg,#a855f7 240deg 300deg,#ff4d7e 300deg 360deg);
+    transition:transform 4.2s cubic-bezier(.12,.8,.08,1);position:relative}
+  .wheel span{position:absolute;left:50%;top:50%;font-size:13px;font-weight:900;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap}
+  .wheel-pointer{position:absolute;left:50%;top:-7px;transform:translateX(-50%);font-size:30px;z-index:3;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  .wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:5px solid #fff;
+    background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;font-size:16px;font-weight:900;cursor:pointer;z-index:3;box-shadow:0 8px 20px rgba(255,80,0,.45);font-family:inherit}
+  .wheel-center:active{transform:translate(-50%,-50%) scale(.94)}
+  .guess-refresh{margin-left:auto;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:800;cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">🎟️ 券毛毛<small>演示版 · 示例数据</small></div>
+    <div class="slogan">买东西前先来我这儿薅一下，能省一分是一分 🐱</div>
+    <div class="steps">
+      <div><b>①</b>搜商品 / 粘链接</div>
+      <div><b>②</b>领隐藏优惠券</div>
+      <div><b>③</b>券后价下单</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 搜索 -->
+  <div class="search-card">
+    <div class="tabs">
+      <button type="button" id="tabSearch" class="on">🔍 搜商品查券</button>
+      <button type="button" id="tabPaste">🔗 粘贴链接查券</button>
+    </div>
+    <div class="search-row">
+      <input id="kw" type="text" placeholder="想买啥？比如：纸巾、耳机、螺蛳粉" enterkeyhint="search">
+      <button type="button" class="big-btn" id="goBtn">查券</button>
+    </div>
+    <div class="hot" id="hotWords"><span>大家都在薅：</span></div>
+    <div class="voice-row">
+      <button type="button" id="voiceBtn">🎤 语音查券</button>
+      <button type="button" id="photoBtn">📷 拍照查券</button>
+      <input type="file" id="photoInput" accept="image/*" style="display:none">
+    </div>
+    <div class="photo-result" id="photoResult"></div>
+    <div class="parse-result" id="parseResult"></div>
+  </div>
+
+
+  <div class="skin-row">🎨 换皮肤
+    <button type="button" data-skin-btn="red" class="on" style="background:linear-gradient(135deg,#ff3b30,#ffb800)" aria-label="喜庆红"></button>
+    <button type="button" data-skin-btn="green" style="background:linear-gradient(135deg,#059669,#a3e635)" aria-label="清新绿"></button>
+    <button type="button" data-skin-btn="purple" style="background:linear-gradient(135deg,#6d28d9,#ec4899)" aria-label="葡萄紫"></button>
+    <button type="button" data-skin-btn="dark" style="background:linear-gradient(135deg,#312e81,#db2777)" aria-label="暗夜"></button>
+    <span id="skinName">喜庆红</span>
+  </div>
+  <div class="quick">
+    <button type="button" data-quick="seckill"><b>⚡</b>限时秒杀</button>
+    <button type="button" data-quick="brand"><b>🧧</b>品牌券</button>
+    <button type="button" data-quick="cheap"><b>💰</b>19.9专区</button>
+    <button type="button" data-quick="fav" id="favQuick"><b>❤️</b>我的收藏</button>
+    <button type="button" data-quick="wallet"><b>🎟️</b>我的券包</button>
+    <button type="button" data-quick="calc"><b>🧮</b>凑单计算</button>
+  </div>
+
+
+  <div class="sec-title">🐑 今日羊毛任务 <span id="taskSummary"></span></div>
+  <div class="tool-card">
+    <div class="task-progress"><i id="taskBar" style="width:0%"></i></div>
+    <div id="taskList"></div>
+  </div>
+
+  <!-- 外卖红包 -->
+  <div class="sec-title">🍔 今日外卖红包 <span>吃饭前先领</span><span class="countdown" id="countdown">--:--:--</span></div>
+  <div class="takeout">
+    <button type="button" class="tk meituan" data-tk="美团外卖" data-amt="5">
+      <div class="brand">美团外卖</div>
+      <div class="amt"><small>最高</small> ¥5<small> 红包</small></div>
+      <div class="desc">每日可领 · 下单还能返</div>
+      <span class="go">免费领红包 →</span>
+    </button>
+    <button type="button" class="tk eleme" data-tk="饿了么" data-amt="6">
+      <div class="brand">饿了么</div>
+      <div class="amt"><small>最高</small> ¥6<small> 红包</small></div>
+      <div class="desc">每日可领 · 下单还能返</div>
+      <span class="go">免费领红包 →</span>
+    </button>
+  </div>
+
+
+
+  <div class="sec-title">💡 猜你想薅 <span id="guessWhy">根据你的收藏推荐</span>
+    <button type="button" class="guess-refresh" id="guessRefresh">🔄 换一批</button></div>
+  <div class="seckill" id="guess"></div>
+
+  <div class="sec-title" id="seckillTitle">⚡ 限时秒杀 <span>折扣最狠的排前面，左右滑</span></div>
+  <div class="seckill" id="seckill"></div>
+
+  <!-- 商品 -->
+  <div class="sec-title">🔥 今日大额券 <span id="resultCount"></span></div>
+  <div class="chips" id="platformChips"></div>
+  <div class="chips" id="catChips" style="padding-bottom:4px"></div>
+  <div class="sort-row">
+    <span>价格为券后价，实际以平台下单页为准</span>
+    <select id="sortSel" aria-label="排序方式">
+      <option value="hot">综合推荐</option>
+      <option value="cheap">券后价最低</option>
+      <option value="coupon">优惠券最大</option>
+      <option value="cashback">返利最高</option>
+    </select>
+  </div>
+  <div class="goods" id="goods"></div>
+
+
+  <div class="sec-title" id="brandTitle">🧧 品牌券专区 <span>吃喝玩乐都有</span></div>
+  <div class="brand-grid" id="brandGrid"></div>
+
+
+  <div class="sec-title" id="cartTitle">🛒 我的凑单车 <span>把想买的攒一起，券一起领</span></div>
+  <div id="cartList"></div>
+  <div class="tool-card" id="cartSummary" style="display:none">
+    <div class="cart-total" id="cartTotal"></div>
+    <div class="cart-btns">
+      <button type="button" class="btn-ghost" id="cartClear">清空</button>
+      <button type="button" class="btn-main" id="cartClaimAll">🎟️ 一键领全部券</button>
+    </div>
+  </div>
+
+  <div class="sec-title" id="calcTitle">🧮 凑单计算器 <span>满减到底划不划算，一算便知</span></div>
+  <div class="tool-card">
+    <div class="calc-presets">
+      <button type="button" data-preset="200,30">满200减30</button>
+      <button type="button" data-preset="300,50">满300减50</button>
+      <button type="button" data-preset="99,20">满99减20</button>
+      <button type="button" data-preset="500,80">满500减80</button>
+    </div>
+    <div class="calc-row">
+      满 <input id="calcFull" type="number" inputmode="decimal" value="300"> 减
+      <input id="calcMinus" type="number" inputmode="decimal" value="50">，
+      我已选 <input id="calcHave" type="number" inputmode="decimal" value="260"> 元
+      <button type="button" class="big-btn" id="calcBtn" style="padding:11px 18px">算一下</button>
+    </div>
+    <div class="calc-result" id="calcResult"></div>
+  </div>
+
+  <div class="sec-title" id="walletTitle">🎟️ 我的券包 <span>领到的券都在这</span></div>
+  <div id="wallet"></div>
+
+
+  <div class="sec-title">📅 大促日历 <span>提前蹲，券最肥的时候下手</span></div>
+  <div class="promo-grid" id="promoGrid"></div>
+
+  <div class="sec-title">🏪 积分商城 <span id="pointsLabel"></span></div>
+  <div class="tool-card"><div class="mall-grid" id="mallGrid"></div></div>
+
+  <div class="sec-title">🎡 幸运大转盘 <span>演示版可以多转几次过瘾</span></div>
+  <div class="tool-card wheel-wrap">
+    <div class="wheel-box">
+      <div class="wheel-pointer">🔻</div>
+      <div class="wheel" id="wheel"></div>
+      <button type="button" class="wheel-center" id="spinBtn">抽奖</button>
+    </div>
+    <div id="wheelResult" style="font-size:14.5px;font-weight:800;min-height:24px">点中间按钮，试试手气 🍀</div>
+  </div>
+
+  <!-- 省钱账本 -->
+  <div class="ledger">
+    <h3>📒 我的省钱账本</h3>
+    <div class="nums">
+      <div class="num"><b id="savedAmt">¥0</b><span>累计已省</span></div>
+      <div class="num"><b id="savedCount">0 次</b><span>薅到羊毛</span></div>
+      <div class="num"><b id="cashbackAmt">¥0</b><span>预计返利</span></div>
+    </div>
+    <div class="signin-row"><button type="button" id="signinBtn">📅 每日签到领积分</button><button type="button" id="posterBtn">🖼️ 生成省钱海报</button></div>
+    <button type="button" class="share-btn" id="shareBtn">💬 复制分享文案，喊朋友一起薅</button>
+  </div>
+
+  <p class="note">这是演示版原型，页面里的商品、优惠券和价格都是示例数据。<br>正式版会接入淘宝联盟 / 京东联盟 / 多多进宝等官方接口，换成真实可领的券。</p>
+</div>
+
+
+<div class="mask" id="detailMask">
+  <div class="sheet" style="max-height:86vh;overflow-y:auto">
+    <div class="big-emoji" id="detailEmoji">📈</div>
+    <h3 id="detailTitle"></h3>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="row" style="margin-top:16px">
+      <button type="button" class="btn-ghost" id="closeDetail">关掉</button>
+      <button type="button" class="btn-main" id="detailClaim">领券购买</button>
+    </div>
+  </div>
+</div>
+
+<!-- 领券弹窗 -->
+<div class="mask" id="mask">
+  <div class="sheet">
+    <div class="big-emoji" id="sheetEmoji">🎉</div>
+    <h3 id="sheetTitle">优惠券领到啦</h3>
+    <p id="sheetDesc"></p>
+    <div class="code" id="sheetCode"></div>
+    <div class="row">
+      <button type="button" class="btn-ghost" id="closeSheet">先逛逛</button>
+      <button type="button" class="btn-main" id="copyCode">📋 复制口令去下单</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PLATFORM_COLORS = {"淘宝":"#ff6a00","京东":"#e1251b","拼多多":"#e02e24","抖音":"#161823","唯品会":"#d81e5b"};
+var PRODUCTS = [
+  {id:1, emoji:"🧻", bg:"#fff1e0", title:"抽纸整箱 24 包加厚餐巾纸 家用实惠装", platform:"拼多多", cat:"日用百货", shop:"洁柔官方旗舰店", orig:59.9, coupon:30, cashback:1.2, sales:"10万+", tag:"近30天低价"},
+  {id:2, emoji:"🎧", bg:"#e8f0ff", title:"无线蓝牙耳机 入耳式长续航 降噪通话", platform:"京东", cat:"数码家电", shop:"京东自营", orig:299, coupon:120, cashback:8.9, sales:"5万+", tag:"大额券"},
+  {id:3, emoji:"🍜", bg:"#ffe9e4", title:"螺蛳粉 10 袋整箱 柳州正宗酸辣粉", platform:"淘宝", cat:"食品饮料", shop:"好欢螺旗舰店", orig:89.9, coupon:40, cashback:2.5, sales:"20万+", tag:"回购王"},
+  {id:4, emoji:"💄", bg:"#ffe4ef", title:"哑光口红 不易沾杯显白学生平价款", platform:"抖音", cat:"美妆个护", shop:"美妆小铺", orig:129, coupon:70, cashback:4.7, sales:"3万+", tag:"直播间同款"},
+  {id:5, emoji:"🧴", bg:"#e4f7ee", title:"氨基酸洗面奶 温和清洁 150g 两支装", platform:"淘宝", cat:"美妆个护", shop:"旁氏旗舰店", orig:79, coupon:35, cashback:2.2, sales:"8万+", tag:""},
+  {id:6, emoji:"👟", bg:"#eef3ff", title:"透气运动鞋 轻便软底 情侣款跑步鞋", platform:"唯品会", cat:"服饰鞋包", shop:"品牌特卖", orig:399, coupon:210, cashback:11.3, sales:"1万+", tag:"品牌清仓"},
+  {id:7, emoji:"🍫", bg:"#f3e8ff", title:"黑巧克力礼盒 72% 可可 纯可可脂", platform:"京东", cat:"食品饮料", shop:"京东超市", orig:119, coupon:50, cashback:3.4, sales:"2万+", tag:""},
+  {id:8, emoji:"🛏️", bg:"#fff6dd", title:"四件套纯棉床单被套 1.8m 床亲肤款", platform:"拼多多", cat:"家居家纺", shop:"水星家纺专卖店", orig:259, coupon:140, cashback:5.9, sales:"4万+", tag:"近30天低价"},
+  {id:9, emoji:"📱", bg:"#e8f0ff", title:"手机壳防摔全包 透明不发黄 多型号", platform:"拼多多", cat:"数码家电", shop:"数码配件店", orig:39.9, coupon:25, cashback:0.7, sales:"30万+", tag:"9块9专区"},
+  {id:10, emoji:"🧥", bg:"#ffe9e4", title:"加绒卫衣男女同款 宽松百搭秋冬款", platform:"淘宝", cat:"服饰鞋包", shop:"潮牌服饰店", orig:199, coupon:100, cashback:6.9, sales:"6万+", tag:"大额券"},
+  {id:11, emoji:"☕", bg:"#f3e8ff", title:"速溶黑咖啡 30 条 无糖提神学生党", platform:"抖音", cat:"食品饮料", shop:"咖啡研究所", orig:69.9, coupon:30, cashback:2.0, sales:"9万+", tag:""},
+  {id:12, emoji:"🧺", bg:"#e4f7ee", title:"洗衣液 3kg 大瓶装 除菌除螨持久留香", platform:"京东", cat:"日用百货", shop:"蓝月亮京东自营", orig:89.9, coupon:40, cashback:2.9, sales:"15万+", tag:"囤货推荐"},
+  {id:13, emoji:"💡", bg:"#fff6dd", title:"护眼台灯三档调光 宿舍床头小夜灯", platform:"淘宝", cat:"家居家纺", shop:"灯具旗舰店", orig:129, coupon:65, cashback:3.8, sales:"2万+", tag:""},
+  {id:14, emoji:"🧦", bg:"#ffe4ef", title:"中筒袜 10 双装 纯棉吸汗四季款", platform:"拼多多", cat:"服饰鞋包", shop:"袜子工厂店", orig:49.9, coupon:30, cashback:1.0, sales:"25万+", tag:"9块9专区"},
+  {id:15, emoji:"🖱️", bg:"#eef3ff", title:"无线鼠标静音办公 2.4G 免驱动", platform:"京东", cat:"数码家电", shop:"罗技京东自营", orig:149, coupon:60, cashback:4.4, sales:"7万+", tag:"办公神器"},
+  {id:16, emoji:"🍯", bg:"#fff1e0", title:"土蜂蜜 500g 农家自产 结晶蜜", platform:"抖音", cat:"食品饮料", shop:"山里人家", orig:98, coupon:49, cashback:3.9, sales:"1万+", tag:"产地直发"},
+  {id:17, emoji:"🧼", bg:"#e4f7ee", title:"沐浴露大瓶 1L 持久留香家庭装", platform:"唯品会", cat:"美妆个护", shop:"个护特卖", orig:79.9, coupon:40, cashback:2.4, sales:"3万+", tag:""},
+  {id:18, emoji:"🎒", bg:"#ffe9e4", title:"双肩包大容量电脑包 防泼水学生书包", platform:"淘宝", cat:"服饰鞋包", shop:"箱包旗舰店", orig:229, coupon:120, cashback:7.6, sales:"2万+", tag:"开学季"}
+];
+var HOT_WORDS = ["纸巾","耳机","螺蛳粉","口红","洗衣液","卫衣","咖啡","手机壳"];
+var state = {mode:"search", platform:"全部", cat:"全部", sort:"hot", q:"", favOnly:false, maxPrice:0};
+var ledger = {saved:0, count:0, cashback:0};
+try{ var savedLedger = localStorage.getItem("quanmaomao-ledger"); if(savedLedger) ledger = JSON.parse(savedLedger); }catch(e){}
+
+function $(id){ return document.getElementById(id); }
+function money(n){ return "¥" + (Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"").replace(/(\.\d)0$/,"$1"); }
+function finalPrice(p){ return Math.round((p.orig - p.coupon)*100)/100; }
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer); t._timer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg || "复制好啦，去粘贴吧 📋"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("复制失败，长按手动复制一下"); }
+    document.body.removeChild(ta);
+  }
+}
+function updateLedger(){
+  $("savedAmt").textContent = money(ledger.saved);
+  $("savedCount").textContent = ledger.count + " 次";
+  $("cashbackAmt").textContent = money(ledger.cashback);
+  try{ localStorage.setItem("quanmaomao-ledger", JSON.stringify(ledger)); }catch(e){}
+}
+function addLedger(saved, cashback){
+  ledger.saved = Math.round((ledger.saved + saved)*100)/100;
+  ledger.cashback = Math.round((ledger.cashback + cashback)*100)/100;
+  ledger.count += 1;
+  updateLedger();
+}
+
+/* 筛选 chips */
+function buildChips(el, items, key){
+  el.innerHTML = "";
+  items.forEach(function(name){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = name;
+    if(state[key] === name) b.className = "on";
+    b.onclick = function(){ state[key] = name; buildChips(el, items, key); render(); };
+    el.appendChild(b);
+  });
+}
+var platforms = ["全部"].concat(Object.keys(PLATFORM_COLORS));
+var cats = ["全部","日用百货","食品饮料","数码家电","美妆个护","服饰鞋包","家居家纺"];
+buildChips($("platformChips"), platforms, "platform");
+buildChips($("catChips"), cats, "cat");
+
+/* 热搜词 */
+HOT_WORDS.forEach(function(w){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = w;
+  b.onclick = function(){ $("kw").value = w; doSearch(); };
+  $("hotWords").appendChild(b);
+});
+
+/* 商品列表 */
+function render(){
+  var list = PRODUCTS.filter(function(p){
+    if(state.platform !== "全部" && p.platform !== state.platform) return false;
+    if(state.cat !== "全部" && p.cat !== state.cat) return false;
+    if(state.q && (p.title + p.cat + p.shop).indexOf(state.q) === -1) return false;
+    if(state.favOnly && favorites.indexOf(p.id) === -1) return false;
+    if(state.maxPrice && finalPrice(p) > state.maxPrice) return false;
+    return true;
+  });
+  if(state.sort === "cheap") list.sort(function(a,b){ return finalPrice(a)-finalPrice(b); });
+  else if(state.sort === "coupon") list.sort(function(a,b){ return b.coupon-a.coupon; });
+  else if(state.sort === "cashback") list.sort(function(a,b){ return b.cashback-a.cashback; });
+  else list.sort(function(a,b){ return (b.coupon/b.orig)-(a.coupon/a.orig); });
+
+  $("resultCount").textContent = state.q ? ("· “" + state.q + "” 找到 " + list.length + " 个") : ("· 共 " + list.length + " 个");
+  var box = $("goods");
+  if(!list.length){
+    box.innerHTML = '<div class="empty">😿 没找到这个的券<br>换个关键词，或者看看今日大额券<br><button type="button" id="clearBtn">清除筛选</button></div>';
+    $("clearBtn").onclick = function(){
+      state.q = ""; state.platform = "全部"; state.cat = "全部"; state.favOnly = false; state.maxPrice = 0; $("kw").value = ""; $("favQuick").className = "";
+      buildChips($("platformChips"), platforms, "platform");
+      buildChips($("catChips"), cats, "cat");
+      render();
+    };
+    return;
+  }
+  box.innerHTML = list.map(function(p){
+    var fp = finalPrice(p);
+    return '<div class="item">' +
+      '<div class="thumb" style="background:' + p.bg + '"><i style="background:' + PLATFORM_COLORS[p.platform] + '">' + p.platform + '</i>' + p.emoji + '</div>' +
+      '<div class="info">' +
+        '<div class="title">' + p.title + '</div>' +
+        '<div class="meta">' + p.shop + ' · 已售 ' + p.sales + '</div>' +
+        '<div class="tags"><span class="tag">🎟️ ' + money(p.coupon) + ' 隐藏券</span>' +
+        (p.tag ? '<span class="tag green">' + p.tag + '</span>' : '') + '</div>' +
+        '<div class="coupon-line">下单预计再返 ' + money(p.cashback) + '</div>' +
+        '<div class="mini-actions">' +
+          '<button type="button" data-act="fav" data-id="' + p.id + '">' + (favorites.indexOf(p.id) > -1 ? "❤️ 已收藏" : "🤍 收藏") + '</button>' +
+          '<button type="button" data-act="trend" data-id="' + p.id + '">📈 价格走势</button>' +
+          '<button type="button" data-act="compare" data-id="' + p.id + '">⚖️ 全网比价</button>' +
+          '<button type="button" data-act="cart" data-id="' + p.id + '">🛒 加入凑单车</button>' +
+        '</div>' +
+        '<div class="price-row"><span class="final"><small>券后 ¥</small>' + fp + '</span>' +
+        '<span class="orig">¥' + p.orig + '</span>' +
+        '<button type="button" class="claim" data-id="' + p.id + '">领券购买</button></div>' +
+      '</div></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll(".claim"), function(btn){
+    btn.onclick = function(){
+      var p = PRODUCTS.filter(function(x){ return x.id == btn.getAttribute("data-id"); })[0];
+      claimProduct(p);
+    };
+  });
+  Array.prototype.forEach.call(box.querySelectorAll(".mini-actions button"), function(btn){
+    btn.onclick = function(){
+      var p = PRODUCTS.filter(function(x){ return x.id == btn.getAttribute("data-id"); })[0];
+      var act = btn.getAttribute("data-act");
+      if(act === "fav") toggleFav(p);
+      else if(act === "trend") showTrend(p);
+      else if(act === "cart") addToCart(p);
+      else showCompare(p);
+    };
+  });
+}
+
+/* 领券弹窗 */
+var currentCode = "";
+function openSheet(emoji, title, desc, code){
+  $("sheetEmoji").textContent = emoji;
+  $("sheetTitle").textContent = title;
+  $("sheetDesc").innerHTML = desc;
+  $("sheetCode").textContent = code;
+  currentCode = code;
+  $("mask").classList.add("show");
+}
+function claimProduct(p){
+  addLedger(p.coupon, p.cashback);
+  markTask("claim");
+  addWallet(p.emoji, p.platform + " " + money(p.coupon) + " 隐藏券", p.title,
+    "【券毛毛】" + p.platform + " " + money(p.coupon) + "券后" + money(finalPrice(p)) + " ￥DEMO" + p.id + "￥");
+  openSheet("🎉", "领到 " + money(p.coupon) + " 隐藏券啦",
+    p.title + "<br>券后价 <b style='color:#ff3b30'>" + money(finalPrice(p)) + "</b>，下单预计再返 " + money(p.cashback) +
+    "<br><span style='font-size:12px'>演示版口令，正式版会生成真实淘口令 / 跳转链接</span>",
+    "【券毛毛】" + p.platform + " " + money(p.coupon) + "券后" + money(finalPrice(p)) + " ￥DEMO" + p.id + "￥");
+}
+$("closeSheet").onclick = function(){ $("mask").classList.remove("show"); };
+$("mask").onclick = function(e){ if(e.target === $("mask")) $("mask").classList.remove("show"); };
+$("copyCode").onclick = function(){ copyText(currentCode, "口令复制好啦，打开购物 App 粘贴就能买 🛒"); };
+
+/* 外卖红包 */
+Array.prototype.forEach.call(document.querySelectorAll(".tk"), function(btn){
+  btn.onclick = function(){
+    var amt = parseFloat(btn.getAttribute("data-amt"));
+    markTask("takeout");
+    addLedger(amt, Math.round(amt*0.2*100)/100);
+    addWallet("🧧", btn.getAttribute("data-tk") + "红包 " + money(amt), "外卖下单时抵扣（演示）",
+      "【券毛毛】" + btn.getAttribute("data-tk") + "每日红包 ￥DEMO-TK￥");
+    openSheet("🧧", btn.getAttribute("data-tk") + "红包领到啦",
+      "最高 " + money(amt) + " 红包已放进你的账户（演示）<br>正式版点这里会直接跳到官方小程序领券下单",
+      "【券毛毛】" + btn.getAttribute("data-tk") + "每日红包 ￥DEMO-TK￥");
+  };
+});
+
+/* 搜索 / 粘贴两种模式 */
+function setMode(mode){
+  state.mode = mode;
+  $("tabSearch").className = mode === "search" ? "on" : "";
+  $("tabPaste").className = mode === "paste" ? "on" : "";
+  $("kw").placeholder = mode === "search" ? "想买啥？比如：纸巾、耳机、螺蛳粉" : "把商品链接 / 淘口令粘贴到这里";
+  $("goBtn").textContent = mode === "search" ? "查券" : "解析";
+  $("parseResult").className = "parse-result";
+}
+$("tabSearch").onclick = function(){ setMode("search"); };
+$("tabPaste").onclick = function(){ setMode("paste"); };
+
+function doSearch(){
+  markTask("search");
+  if(state.mode === "paste"){ doParse(); return; }
+  state.q = $("kw").value.trim();
+  render();
+  document.querySelector(".sec-title").scrollIntoView({behavior:"smooth", block:"start"});
+  if(state.q) toast("帮你查到啦，券后价从低到高排好了 👇");
+}
+function doParse(){
+  var v = $("kw").value.trim();
+  var box = $("parseResult");
+  if(!v){ toast("先把链接粘贴进来呀 🔗"); return; }
+  var platform = "淘宝", emoji = "🛍️";
+  if(/jd\.com|京东/i.test(v)){ platform = "京东"; emoji = "🐶"; }
+  else if(/pinduoduo|yangkeduo|拼多多/i.test(v)){ platform = "拼多多"; emoji = "🍎"; }
+  else if(/douyin|抖音/i.test(v)){ platform = "抖音"; emoji = "🎵"; }
+  else if(/meituan|美团/i.test(v)){ platform = "美团"; emoji = "🍔"; }
+  else if(/ele\.me|饿了么/i.test(v)){ platform = "饿了么"; emoji = "🍜"; }
+  var coupon = 5 + (v.length * 7) % 45;
+  var cashback = Math.round(coupon * 0.18 * 100) / 100;
+  box.innerHTML = emoji + " 解析成功！这是 <b>" + platform + "</b> 的商品<br>" +
+    "🎟️ 查到隐藏券 <b>" + money(coupon) + "</b>，下单预计再返 <b>" + money(cashback) + "</b>（演示数据）<br>" +
+    "<button type='button' id='parseClaim' style='margin-top:9px;border:0;border-radius:11px;padding:10px 18px;font-weight:900;color:#fff;background:linear-gradient(90deg,#ff3b30,#ff7a18);cursor:pointer;font-size:14px'>领券去下单 →</button>";
+  box.className = "parse-result show";
+  $("parseClaim").onclick = function(){
+    addLedger(coupon, cashback);
+    openSheet("🎉", "领到 " + money(coupon) + " 隐藏券啦",
+      platform + "商品 · 下单预计再返 " + money(cashback) + "<br><span style='font-size:12px'>演示版口令，正式版会生成真实推广链接</span>",
+      "【券毛毛】" + platform + " " + money(coupon) + "隐藏券 ￥DEMO-LINK￥");
+  };
+}
+$("goBtn").onclick = doSearch;
+$("kw").addEventListener("keydown", function(e){ if(e.key === "Enter") doSearch(); });
+$("sortSel").onchange = function(){ state.sort = this.value; render(); };
+
+/* 分享 */
+$("shareBtn").onclick = function(){
+  markTask("share");
+  var text = "🎟️ 我在用「券毛毛」查优惠券，买东西前粘贴链接就能查隐藏券，外卖红包每天也能领。";
+  if(ledger.count > 0) text += "我已经薅了 " + ledger.count + " 次，累计省了 " + money(ledger.saved) + "，快来一起薅！";
+  else text += "快来一起薅羊毛！";
+  copyText(text, "分享文案复制好啦，发给朋友吧 💬");
+};
+
+/* 倒计时到午夜 */
+function tick(){
+  var now = new Date();
+  var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  var s = Math.floor((end - now) / 1000);
+  var h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = s%60;
+  function pad(n){ return (n<10?"0":"") + n; }
+  $("countdown").textContent = "⏰ 还剩 " + pad(h) + ":" + pad(m) + ":" + pad(sec);
+}
+tick(); setInterval(tick, 1000);
+
+/* ===== v2 打磨：收藏 / 券包 / 走势 / 比价 / 秒杀 / 品牌券 / 凑单 / 皮肤 / 签到 / 海报 ===== */
+var favorites = [];
+var wallet = [];
+try{ favorites = JSON.parse(localStorage.getItem("quanmaomao-favs") || "[]"); }catch(e){}
+try{ wallet = JSON.parse(localStorage.getItem("quanmaomao-wallet") || "[]"); }catch(e){}
+
+function saveFavs(){ try{ localStorage.setItem("quanmaomao-favs", JSON.stringify(favorites)); }catch(e){} }
+function toggleFav(p){
+  var i = favorites.indexOf(p.id);
+  if(i > -1){ favorites.splice(i,1); toast("取消收藏啦"); }
+  else{ favorites.push(p.id); toast("收藏好啦，降价了提醒你 ❤️（演示）"); markTask("fav"); }
+  saveFavs(); render();
+}
+function addWallet(emoji, title, desc, code){
+  wallet.unshift({emoji:emoji, title:title, desc:desc, code:code, at:Date.now()});
+  if(wallet.length > 30) wallet = wallet.slice(0,30);
+  try{ localStorage.setItem("quanmaomao-wallet", JSON.stringify(wallet)); }catch(e){}
+  renderWallet();
+}
+function renderWallet(){
+  var box = $("wallet");
+  if(!wallet.length){
+    box.innerHTML = '<div class="wallet-empty">🎟️ 券包还是空的<br>去上面领几张券，它们会自动住进来</div>';
+    return;
+  }
+  box.innerHTML = wallet.map(function(w, idx){
+    return '<div class="wallet-item"><div class="we">' + w.emoji + '</div>' +
+      '<div class="wi"><div class="wt">' + w.title + '</div>' +
+      '<div class="wd">' + w.desc + ' · 3天后过期(演示)</div></div>' +
+      '<button type="button" data-wallet="' + idx + '">去使用</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-wallet]"), function(btn){
+    btn.onclick = function(){ copyText(wallet[btn.getAttribute("data-wallet")].code, "口令复制好啦，打开对应 App 粘贴使用 🎟️"); };
+  });
+}
+
+/* 详情弹窗 */
+var detailProduct = null;
+function openDetail(emoji, title, html, product){
+  detailProduct = product || null;
+  $("detailEmoji").textContent = emoji;
+  $("detailTitle").textContent = title;
+  $("detailBody").innerHTML = html;
+  $("detailClaim").style.display = product ? "" : "none";
+  $("detailMask").classList.add("show");
+}
+$("closeDetail").onclick = function(){ $("detailMask").classList.remove("show"); };
+$("detailMask").onclick = function(e){ if(e.target === $("detailMask")) $("detailMask").classList.remove("show"); };
+$("detailClaim").onclick = function(){
+  $("detailMask").classList.remove("show");
+  if(detailProduct) claimProduct(detailProduct);
+};
+
+/* 价格走势（演示曲线） */
+function showTrend(p){
+  var fp = finalPrice(p), pts = [], seed = p.id * 37;
+  for(var i=0;i<12;i++){
+    seed = (seed * 9301 + 49297) % 233280;
+    var r = seed / 233280;
+    pts.push(Math.round((fp * (1.06 + r*0.38) - i*fp*0.012)*100)/100);
+  }
+  pts[11] = fp;
+  var max = Math.max.apply(null, pts), min = Math.min.apply(null, pts);
+  var coords = pts.map(function(v,i){
+    var x = 8 + i*(284/11), y = 86 - (v-min)/((max-min)||1)*68;
+    return x.toFixed(1) + "," + y.toFixed(1);
+  }).join(" ");
+  var ratio = p.coupon / p.orig;
+  var score = Math.min(98, Math.round(55 + ratio*80));
+  var verdict = score >= 85 ? "🔥 现在就是好价，闭眼入" : (score >= 70 ? "👍 价格不错，可以下手" : "🤔 一般般，不急可以再等等");
+  openDetail("📈", "价格走势 · " + p.emoji,
+    "<b>" + p.title + "</b><br>当前券后价 <b style='color:#ff3b30;font-size:18px'>" + money(fp) + "</b>，近30天最高 " + money(max) + "，最低 " + money(min) +
+    "<svg viewBox='0 0 300 100' style='width:100%;margin-top:10px;background:#fff6ec;border-radius:14px'>" +
+    "<polyline points='" + coords + "' fill='none' stroke='#ff3b30' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/>" +
+    "<circle cx='292' cy='" + (86 - (fp-min)/((max-min)||1)*68).toFixed(1) + "' r='5' fill='#ff3b30'/></svg>" +
+    "<div style='font-size:12px;color:#8a7a6d'>← 30天前　　　　　　　　　今天 →（演示曲线，正式版接真实历史价）</div>" +
+    "<h4>值得买指数：" + score + " 分</h4><div class='score-bar'><i style='width:" + score + "%'></i></div>" + verdict,
+    p);
+}
+
+/* 全网比价（演示） */
+function showCompare(p){
+  var names = Object.keys(PLATFORM_COLORS);
+  var rows = names.map(function(name, i){
+    var mult = [1, 1.06, 0.97, 1.12, 1.03][(i + p.id) % 5];
+    var price = Math.round(finalPrice(p) * mult * 100) / 100;
+    return {name:name, price:price, coupon:Math.max(0, Math.round((p.orig - price)*100)/100)};
+  }).sort(function(a,b){ return a.price - b.price; });
+  var html = "<b>" + p.title + "</b><br><span style='font-size:12.5px;color:#8a7a6d'>同一商品在各平台的券后价（演示数据，正式版实时拉取）</span><h4>⚖️ 比价结果</h4>" +
+    rows.map(function(r, i){
+      return "<div class='cmp-row" + (i===0 ? " best" : "") + "'><span style='background:" + PLATFORM_COLORS[r.name] +
+        ";color:#fff;font-size:11px;font-weight:900;padding:3px 8px;border-radius:7px'>" + r.name + "</span>" +
+        "<span>券 " + money(r.coupon) + (i===0 ? " · 🏆最便宜" : "") + "</span><span class='cp'>" + money(r.price) + "</span></div>";
+    }).join("") +
+    "最便宜和最贵的差了 <b style='color:#ff3b30'>" + money(rows[rows.length-1].price - rows[0].price) + "</b>，比完再买不吃亏。";
+  openDetail("⚖️", "全网比价", html, p);
+}
+
+/* 限时秒杀 */
+(function renderSeckill(){
+  var list = PRODUCTS.slice().sort(function(a,b){ return (b.coupon/b.orig)-(a.coupon/a.orig); }).slice(0,6);
+  $("seckill").innerHTML = list.map(function(p){
+    var off = Math.round((1 - finalPrice(p)/p.orig) * 100);
+    return '<button type="button" class="sk" data-sk="' + p.id + '"><div class="e">' + p.emoji + '</div>' +
+      '<div class="t">' + p.title + '</div>' +
+      '<div class="pr">¥' + finalPrice(p) + ' <s>¥' + p.orig + '</s></div>' +
+      '<span class="off">直降' + off + '%</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("seckill").querySelectorAll("[data-sk]"), function(btn){
+    btn.onclick = function(){
+      claimProduct(PRODUCTS.filter(function(x){ return x.id == btn.getAttribute("data-sk"); })[0]);
+    };
+  });
+})();
+
+/* 品牌券 */
+var BRANDS = [
+  {emoji:"☕", name:"瑞幸咖啡", deal:"5折券", amt:9},
+  {emoji:"🍗", name:"肯德基", deal:"满减券", amt:12},
+  {emoji:"🧋", name:"奶茶店", deal:"第二杯半价", amt:8},
+  {emoji:"🚕", name:"滴滴打车", deal:"8折券", amt:6},
+  {emoji:"🎬", name:"电影票", deal:"立减券", amt:15},
+  {emoji:"🛒", name:"超市购物", deal:"满99减20", amt:20}
+];
+$("brandGrid").innerHTML = BRANDS.map(function(b, i){
+  return '<button type="button" class="brand" data-brand="' + i + '"><b>' + b.emoji + '</b>' +
+    '<span class="bn">' + b.name + '</span><br><span class="bd">' + b.deal + ' · 省' + money(b.amt) + '</span></button>';
+}).join("");
+Array.prototype.forEach.call($("brandGrid").querySelectorAll("[data-brand]"), function(btn){
+  btn.onclick = function(){
+    var b = BRANDS[btn.getAttribute("data-brand")];
+    addLedger(b.amt, Math.round(b.amt*0.15*100)/100);
+    addWallet(b.emoji, b.name + " " + b.deal, "预计省 " + money(b.amt) + "（演示）",
+      "【券毛毛】" + b.name + b.deal + " ￥DEMO-BRAND￥");
+    openSheet(b.emoji, b.name + b.deal + "领到啦",
+      "预计能省 <b style='color:#ff3b30'>" + money(b.amt) + "</b>，已经放进你的券包啦<br><span style='font-size:12px'>演示版，正式版跳官方小程序领取</span>",
+      "【券毛毛】" + b.name + b.deal + " ￥DEMO-BRAND￥");
+  };
+});
+
+/* 凑单计算器 */
+Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(btn){
+  btn.onclick = function(){
+    var parts = btn.getAttribute("data-preset").split(",");
+    $("calcFull").value = parts[0]; $("calcMinus").value = parts[1];
+    toast("已填好满" + parts[0] + "减" + parts[1] + "，再填你已选的金额 🧮");
+  };
+});
+$("calcBtn").onclick = function(){
+  var full = parseFloat($("calcFull").value), minus = parseFloat($("calcMinus").value), have = parseFloat($("calcHave").value);
+  var box = $("calcResult");
+  if(!(full > 0) || !(minus >= 0) || !(have >= 0)){ toast("数字填完整呀，毛毛算不出来 😿"); return; }
+  var html;
+  if(have >= full){
+    html = "🎉 已经够门槛啦！实付 <b style='color:#ff3b30'>" + money(have - minus) + "</b>，直接省 " + money(minus) + "，不用凑单。";
+  } else {
+    var diff = Math.round((full - have)*100)/100;
+    var extra = Math.round((full - minus - have)*100)/100;
+    html = "还差 <b>" + money(diff) + "</b> 够门槛。凑满后实付 <b style='color:#ff3b30'>" + money(full - minus) + "</b>，" +
+      (extra <= 0
+        ? "比现在直接买还便宜 <b>" + money(-extra) + "</b>，等于白拿凑单的东西，闭眼凑！"
+        : "比现在多花 <b>" + money(extra) + "</b>，但能多拿 " + money(diff) + " 的东西。" +
+          (extra < diff * 0.5 ? "很划算，凑！" : "凑的东西用得上才划算，别为凑单买废物哦。")) +
+      "<br>🧺 推荐凑单小物（点一下领券）：<br>";
+    var fillers = PRODUCTS.filter(function(p){ return finalPrice(p) >= diff; })
+      .sort(function(a,b){ return finalPrice(a)-finalPrice(b); }).slice(0,3);
+    if(!fillers.length) fillers = PRODUCTS.slice().sort(function(a,b){ return finalPrice(b)-finalPrice(a); }).slice(0,3);
+    html += fillers.map(function(p){
+      return "<button type='button' data-filler='" + p.id + "'>" + p.emoji + " " + money(finalPrice(p)) + "</button>";
+    }).join("");
+  }
+  box.innerHTML = html;
+  box.className = "calc-result show";
+  Array.prototype.forEach.call(box.querySelectorAll("[data-filler]"), function(btn){
+    btn.onclick = function(){
+      claimProduct(PRODUCTS.filter(function(x){ return x.id == btn.getAttribute("data-filler"); })[0]);
+    };
+  });
+};
+
+/* 快捷入口 */
+function scrollToId(id){ $(id).scrollIntoView({behavior:"smooth", block:"start"}); }
+Array.prototype.forEach.call(document.querySelectorAll("[data-quick]"), function(btn){
+  btn.onclick = function(){
+    var k = btn.getAttribute("data-quick");
+    if(k === "seckill") scrollToId("seckillTitle");
+    else if(k === "brand") scrollToId("brandTitle");
+    else if(k === "wallet") scrollToId("walletTitle");
+    else if(k === "calc") scrollToId("calcTitle");
+    else if(k === "cheap"){
+      state.maxPrice = state.maxPrice ? 0 : 19.9;
+      state.sort = "cheap"; $("sortSel").value = "cheap";
+      btn.className = state.maxPrice ? "on" : "";
+      render(); scrollToId("seckillTitle");
+      toast(state.maxPrice ? "只看 19.9 元以下的便宜货 💰" : "恢复全部商品啦");
+    }
+    else if(k === "fav"){
+      state.favOnly = !state.favOnly;
+      btn.className = state.favOnly ? "on" : "";
+      render(); scrollToId("seckillTitle");
+      toast(state.favOnly ? (favorites.length ? "这是你收藏的宝贝 ❤️" : "还没收藏过，点商品上的 🤍 试试") : "恢复全部商品啦");
+    }
+  };
+});
+
+/* 换皮肤 */
+var SKIN_NAMES = {red:"喜庆红", green:"清新绿", purple:"葡萄紫", dark:"暗夜"};
+function setSkin(name){
+  document.body.setAttribute("data-skin", name);
+  $("skinName").textContent = SKIN_NAMES[name];
+  Array.prototype.forEach.call(document.querySelectorAll("[data-skin-btn]"), function(b){
+    b.className = b.getAttribute("data-skin-btn") === name ? "on" : "";
+  });
+  try{ localStorage.setItem("quanmaomao-skin", name); }catch(e){}
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-skin-btn]"), function(btn){
+  btn.onclick = function(){ setSkin(btn.getAttribute("data-skin-btn")); toast("换上「" + SKIN_NAMES[btn.getAttribute("data-skin-btn")] + "」皮肤啦 🎨"); };
+});
+try{ var savedSkin = localStorage.getItem("quanmaomao-skin"); if(savedSkin) setSkin(savedSkin); }catch(e){}
+
+/* 每日签到 */
+function refreshSignin(){
+  var today = new Date().toDateString();
+  var done = false, points = 0;
+  try{ done = localStorage.getItem("quanmaomao-signin") === today; points = parseInt(localStorage.getItem("quanmaomao-points") || "0", 10); }catch(e){}
+  $("signinBtn").textContent = done ? ("✅ 今日已签到 · " + points + " 积分") : ("📅 每日签到领积分" + (points ? " · " + points : ""));
+}
+$("signinBtn").onclick = function(){
+  var today = new Date().toDateString(), points = 0;
+  try{
+    if(localStorage.getItem("quanmaomao-signin") === today){ toast("今天签过啦，明天再来薅积分 📅"); return; }
+    points = parseInt(localStorage.getItem("quanmaomao-points") || "0", 10) + 10;
+    localStorage.setItem("quanmaomao-signin", today);
+    localStorage.setItem("quanmaomao-points", String(points));
+  }catch(e){ points = 10; }
+  refreshSignin();
+  markTask("signin");
+  toast("签到成功 +10 积分，攒够能换大额券 🎉（演示）");
+};
+refreshSignin();
+
+/* 省钱海报 */
+$("posterBtn").onclick = function(){
+  var c = document.createElement("canvas"); c.width = 750; c.height = 1000;
+  var x = c.getContext("2d");
+  var g = x.createLinearGradient(0,0,750,1000);
+  g.addColorStop(0,"#ff3b30"); g.addColorStop(0.55,"#ff7a18"); g.addColorStop(1,"#ffb800");
+  x.fillStyle = g; x.fillRect(0,0,750,1000);
+  x.fillStyle = "rgba(255,255,255,.16)";
+  [[90,120,70],[650,220,52],[600,860,84],[110,900,46]].forEach(function(o){
+    x.beginPath(); x.arc(o[0],o[1],o[2],0,Math.PI*2); x.fill();
+  });
+  x.textAlign = "center"; x.fillStyle = "#fff";
+  x.font = "900 64px sans-serif"; x.fillText("🎟️ 券毛毛", 375, 170);
+  x.font = "34px sans-serif"; x.fillText("买东西前先薅一下", 375, 235);
+  x.fillStyle = "rgba(255,255,255,.95)";
+  x.beginPath();
+  if(x.roundRect) x.roundRect(75,300,600,400,36); else x.rect(75,300,600,400);
+  x.fill();
+  x.fillStyle = "#8a7a6d"; x.font = "32px sans-serif";
+  x.fillText("我已经累计省了", 375, 395);
+  x.fillStyle = "#ff3b30"; x.font = "900 110px sans-serif";
+  x.fillText(money(ledger.saved), 375, 525);
+  x.fillStyle = "#2b2118"; x.font = "34px sans-serif";
+  x.fillText("薅到羊毛 " + ledger.count + " 次 · 预计返利 " + money(ledger.cashback), 375, 615);
+  x.fillStyle = "#fff"; x.font = "700 36px sans-serif";
+  x.fillText("查隐藏券 · 领外卖红包 · 全网比价", 375, 810);
+  x.font = "30px sans-serif";
+  x.fillText("快来和我一起薅羊毛 🐱", 375, 875);
+  openDetail("🖼️", "你的省钱海报",
+    "<img class='poster-img' src='" + c.toDataURL("image/png") + "' alt='省钱海报'>" +
+    "<p style='text-align:center;margin-top:10px;color:#8a7a6d;font-size:13px'>长按图片保存，发朋友圈/抖音拉朋友一起薅</p>",
+    null);
+};
+
+renderWallet();
+
+/* ===== v3：任务 / 凑单车 / 猜你想薅 / 大促日历 / 积分商城 / 转盘 / 语音拍照 ===== */
+function getPoints(){ try{ return parseInt(localStorage.getItem("quanmaomao-points") || "0", 10); }catch(e){ return 0; } }
+function addPoints(n){
+  var pts = Math.max(0, getPoints() + n);
+  try{ localStorage.setItem("quanmaomao-points", String(pts)); }catch(e){}
+  refreshSignin(); renderMall();
+  return pts;
+}
+
+/* 今日羊毛任务 */
+var TASKS = [
+  {id:"signin", label:"📅 每日签到", reward:5},
+  {id:"takeout", label:"🍔 领一次外卖红包", reward:5},
+  {id:"search", label:"🔍 查一次优惠券", reward:5},
+  {id:"claim", label:"🎟️ 领一张隐藏券", reward:10},
+  {id:"fav", label:"❤️ 收藏一个宝贝", reward:5},
+  {id:"share", label:"💬 分享给朋友", reward:10}
+];
+var tasksDone = [];
+try{
+  var td = JSON.parse(localStorage.getItem("quanmaomao-tasks") || "{}");
+  if(td.date === new Date().toDateString()) tasksDone = td.ids || [];
+}catch(e){}
+function markTask(id){
+  if(tasksDone.indexOf(id) > -1) return;
+  var t = TASKS.filter(function(x){ return x.id === id; })[0];
+  if(!t) return;
+  tasksDone.push(id);
+  try{ localStorage.setItem("quanmaomao-tasks", JSON.stringify({date:new Date().toDateString(), ids:tasksDone})); }catch(e){}
+  addPoints(t.reward);
+  renderTasks();
+  if(tasksDone.length === TASKS.length) toast("🐑 今日羊毛任务全清！积分已到账，去积分商城换券吧");
+}
+function renderTasks(){
+  $("taskList").innerHTML = TASKS.map(function(t){
+    var done = tasksDone.indexOf(t.id) > -1;
+    return '<div class="task-row' + (done ? " done" : "") + '"><div class="st">' + (done ? "✓" : "·") + '</div>' +
+      '<span class="tl">' + t.label + '</span><span class="rw">+' + t.reward + ' 积分</span></div>';
+  }).join("");
+  var pct = Math.round(tasksDone.length / TASKS.length * 100);
+  $("taskBar").style.width = pct + "%";
+  $("taskSummary").textContent = "已完成 " + tasksDone.length + "/" + TASKS.length;
+}
+
+/* 凑单车 */
+var cart = [];
+try{ cart = JSON.parse(localStorage.getItem("quanmaomao-cart") || "[]"); }catch(e){}
+function saveCart(){ try{ localStorage.setItem("quanmaomao-cart", JSON.stringify(cart)); }catch(e){} }
+function addToCart(p){
+  if(cart.indexOf(p.id) > -1){ toast("已经在凑单车里啦 🛒"); scrollToId("cartTitle"); return; }
+  cart.push(p.id); saveCart(); renderCart();
+  toast("加入凑单车啦，车里现在 " + cart.length + " 件 🛒");
+}
+function renderCart(){
+  var items = cart.map(function(id){ return PRODUCTS.filter(function(p){ return p.id === id; })[0]; }).filter(Boolean);
+  if(!items.length){
+    $("cartList").innerHTML = '<div class="wallet-empty">🛒 凑单车是空的<br>在商品下面点「加入凑单车」，攒一起算总价</div>';
+    $("cartSummary").style.display = "none";
+    return;
+  }
+  $("cartList").innerHTML = items.map(function(p){
+    return '<div class="wallet-item"><div class="we">' + p.emoji + '</div>' +
+      '<div class="wi"><div class="wt">' + p.title + '</div>' +
+      '<div class="wd">' + p.platform + ' · 券后 ' + money(finalPrice(p)) + ' · 省 ' + money(p.coupon) + '</div></div>' +
+      '<button type="button" data-cart-remove="' + p.id + '" style="background:#fff1e0;color:#2b2118">移除</button></div>';
+  }).join("");
+  Array.prototype.forEach.call($("cartList").querySelectorAll("[data-cart-remove]"), function(btn){
+    btn.onclick = function(){
+      cart = cart.filter(function(id){ return id != btn.getAttribute("data-cart-remove"); });
+      saveCart(); renderCart();
+    };
+  });
+  var orig = 0, coupon = 0, cashback = 0;
+  items.forEach(function(p){ orig += p.orig; coupon += p.coupon; cashback += p.cashback; });
+  $("cartSummary").style.display = "";
+  $("cartTotal").innerHTML = "共 " + items.length + " 件 · 原价 " + money(orig) +
+    "<br>优惠券共省 " + money(coupon) + "，预计再返 " + money(Math.round(cashback*100)/100) +
+    "<br>券后总价 <b>" + money(Math.round((orig-coupon)*100)/100) + "</b>";
+  $("cartClaimAll").onclick = function(){
+    addLedger(Math.round(coupon*100)/100, Math.round(cashback*100)/100);
+    addWallet("🛒", "凑单车 " + items.length + " 件全券", "共省 " + money(coupon) + "（演示）",
+      "【券毛毛】凑单车" + items.length + "件 共省" + money(coupon) + " ￥DEMO-CART￥");
+    markTask("claim");
+    cart = []; saveCart(); renderCart();
+    openSheet("🎉", items.length + " 张券一次领齐啦",
+      "一共省了 <b style='color:#ff3b30'>" + money(coupon) + "</b>，券都放进券包了<br><span style='font-size:12px'>演示版口令，正式版逐个生成真实链接</span>",
+      "【券毛毛】凑单车" + items.length + "件 共省" + money(coupon) + " ￥DEMO-CART￥");
+  };
+  $("cartClear").onclick = function(){ cart = []; saveCart(); renderCart(); toast("凑单车清空啦 🛒"); };
+}
+
+/* 猜你想薅 */
+var guessOffset = 0;
+function renderGuess(){
+  var favCats = [];
+  favorites.forEach(function(id){
+    var p = PRODUCTS.filter(function(x){ return x.id === id; })[0];
+    if(p && favCats.indexOf(p.cat) === -1) favCats.push(p.cat);
+  });
+  var pool = favCats.length
+    ? PRODUCTS.filter(function(p){ return favCats.indexOf(p.cat) > -1 && favorites.indexOf(p.id) === -1; })
+    : PRODUCTS.slice();
+  if(pool.length < 4) pool = PRODUCTS.slice();
+  $("guessWhy").textContent = favCats.length ? ("因为你收藏了" + favCats.join("、")) : "先收藏几个宝贝，推荐会更懂你";
+  var picks = [];
+  for(var i=0;i<4;i++) picks.push(pool[(guessOffset + i) % pool.length]);
+  $("guess").innerHTML = picks.map(function(p){
+    return '<button type="button" class="sk" data-guess="' + p.id + '"><div class="e">' + p.emoji + '</div>' +
+      '<div class="t">' + p.title + '</div>' +
+      '<div class="pr">¥' + finalPrice(p) + ' <s>¥' + p.orig + '</s></div>' +
+      '<span class="off">省' + money(p.coupon) + '</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("guess").querySelectorAll("[data-guess]"), function(btn){
+    btn.onclick = function(){
+      claimProduct(PRODUCTS.filter(function(x){ return x.id == btn.getAttribute("data-guess"); })[0]);
+    };
+  });
+}
+$("guessRefresh").onclick = function(){ guessOffset += 4; renderGuess(); toast("换了一批，看看有没有心动的 💡"); };
+
+/* 大促日历 */
+(function renderPromo(){
+  var events = [
+    {emoji:"🎆", name:"元旦大促", month:1, day:1, desc:"年货预热，食品日用券多", bg:"linear-gradient(135deg,#ff3b30,#ff7a18)"},
+    {emoji:"💝", name:"情人节", month:2, day:14, desc:"美妆、鲜花、礼盒券最肥", bg:"linear-gradient(135deg,#ff4d7e,#a855f7)"},
+    {emoji:"🛍️", name:"618大促", month:6, day:18, desc:"数码家电全年低价之一", bg:"linear-gradient(135deg,#e1251b,#ff7a18)"},
+    {emoji:"🎒", name:"开学季", month:9, day:1, desc:"文具、数码、服饰清仓", bg:"linear-gradient(135deg,#0aa0ff,#22c55e)"},
+    {emoji:"🔥", name:"双11", month:11, day:11, desc:"全年最大促，提前加购蹲券", bg:"linear-gradient(135deg,#7c3aed,#ff3b30)"},
+    {emoji:"🎄", name:"双12 / 圣诞", month:12, day:12, desc:"年终清仓，服饰家居捡漏", bg:"linear-gradient(135deg,#059669,#0aa0ff)"}
+  ];
+  var now = new Date(); now.setHours(0,0,0,0);
+  events.forEach(function(ev){
+    var d = new Date(now.getFullYear(), ev.month-1, ev.day);
+    if(d < now) d = new Date(now.getFullYear()+1, ev.month-1, ev.day);
+    ev.date = d;
+    ev.days = Math.round((d - now) / 86400000);
+  });
+  events.sort(function(a,b){ return a.days - b.days; });
+  $("promoGrid").innerHTML = events.slice(0,4).map(function(ev){
+    return '<div class="promo" style="background:' + ev.bg + '">' +
+      '<span class="days">' + (ev.days === 0 ? "就是今天！" : "还有" + ev.days + "天") + '</span>' +
+      '<div class="pe">' + ev.emoji + '</div><div class="pn">' + ev.name + '</div>' +
+      '<div class="pd">' + (ev.date.getMonth()+1) + "月" + ev.date.getDate() + "日 · " + ev.desc + '</div></div>';
+  }).join("");
+})();
+
+/* 积分商城 */
+var MALL = [
+  {emoji:"🎟️", name:"¥3 无门槛券", cost:30, amt:3},
+  {emoji:"🧧", name:"外卖 ¥5 红包", cost:50, amt:5},
+  {emoji:"💸", name:"¥10 大额券", cost:80, amt:10},
+  {emoji:"🎁", name:"神秘福袋", cost:20, amt:0}
+];
+function renderMall(){
+  $("pointsLabel").textContent = "你有 " + getPoints() + " 积分";
+  $("mallGrid").innerHTML = MALL.map(function(m, i){
+    return '<div class="mall-item"><b>' + m.emoji + '</b><span class="mn">' + m.name + '</span><br>' +
+      '<span style="font-size:12.5px;color:#8a7a6d">' + m.cost + ' 积分兑换</span><br>' +
+      '<button type="button" data-mall="' + i + '">兑换</button></div>';
+  }).join("");
+  Array.prototype.forEach.call($("mallGrid").querySelectorAll("[data-mall]"), function(btn){
+    btn.onclick = function(){
+      var m = MALL[btn.getAttribute("data-mall")];
+      if(getPoints() < m.cost){ toast("积分不够啦，先去做今日羊毛任务攒积分 🐑"); scrollToId("taskList"); return; }
+      addPoints(-m.cost);
+      var amt = m.amt || (2 + Math.floor(Math.random()*7));
+      addLedger(amt, 0);
+      addWallet(m.emoji, m.name, "积分兑换，预计省 " + money(amt) + "（演示）",
+        "【券毛毛】" + m.name + " ￥DEMO-MALL￥");
+      openSheet(m.emoji, "兑换成功啦",
+        m.name + " 已放进你的券包，预计省 <b style='color:#ff3b30'>" + money(amt) + "</b>",
+        "【券毛毛】" + m.name + " ￥DEMO-MALL￥");
+    };
+  });
+}
+
+/* 幸运转盘 */
+var PRIZES = [
+  {label:"¥8大券", amt:8, points:0},
+  {label:"5积分", amt:0, points:5},
+  {label:"¥3券", amt:3, points:0},
+  {label:"20积分", amt:0, points:20},
+  {label:"谢谢参与", amt:0, points:0},
+  {label:"10积分", amt:0, points:10}
+];
+(function buildWheel(){
+  $("wheel").innerHTML = PRIZES.map(function(pr, i){
+    var deg = i*60 + 30;
+    return '<span style="transform:translate(-50%,-50%) rotate(' + deg + 'deg) translateY(-88px)">' + pr.label + '</span>';
+  }).join("");
+})();
+var wheelDeg = 0, spinning = false;
+$("spinBtn").onclick = function(){
+  if(spinning) return;
+  spinning = true;
+  $("wheelResult").textContent = "转起来啦，毛毛在旁边给你加油 🐱";
+  var idx = Math.floor(Math.random() * PRIZES.length);
+  var target = 360*6 + (360 - (idx*60 + 30));
+  wheelDeg += target - (wheelDeg % 360);
+  $("wheel").style.transform = "rotate(" + wheelDeg + "deg)";
+  setTimeout(function(){
+    spinning = false;
+    var pr = PRIZES[idx];
+    if(pr.amt > 0){
+      addLedger(pr.amt, 0);
+      addWallet("🎡", "转盘抽中 " + pr.label, "预计省 " + money(pr.amt) + "（演示）",
+        "【券毛毛】转盘" + pr.label + " ￥DEMO-WHEEL￥");
+      $("wheelResult").textContent = "🎉 抽中 " + pr.label + "，已经放进券包啦！";
+    } else if(pr.points > 0){
+      addPoints(pr.points);
+      $("wheelResult").textContent = "🎉 抽中 " + pr.label + "，积分到账！";
+    } else {
+      $("wheelResult").textContent = "😿 谢谢参与……再转一次，毛毛不信邪";
+    }
+  }, 4400);
+};
+
+/* 语音查券 */
+$("voiceBtn").onclick = function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast("这个浏览器不支持语音查券，正式版小程序里会有 🎤"); return; }
+  var rec = new SR();
+  rec.lang = "zh-CN";
+  toast("🎤 说吧，想买啥？");
+  rec.onresult = function(e){
+    var text = e.results[0][0].transcript;
+    setMode("search");
+    $("kw").value = text;
+    doSearch();
+  };
+  rec.onerror = function(){ toast("没听清，再试一次或者打字查 🎤"); };
+  try{ rec.start(); }catch(e){ toast("语音启动失败，打字查也一样快 🎤"); }
+};
+
+/* 拍照查券（演示识别） */
+$("photoBtn").onclick = function(){ $("photoInput").click(); };
+$("photoInput").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var catsGuess = ["日用百货","食品饮料","数码家电","美妆个护","服饰鞋包","家居家纺"];
+    var cat = catsGuess[file.size % catsGuess.length];
+    var box = $("photoResult");
+    box.innerHTML = "<img src='" + reader.result + "' alt='你拍的照片'>" +
+      "📷 毛毛看了一眼，这像是 <b>" + cat + "</b>（演示识别）<br>" +
+      "<button type='button' id='photoGo'>查这类商品的优惠券 →</button>";
+    box.className = "photo-result show";
+    markTask("search");
+    $("photoGo").onclick = function(){
+      state.cat = cat; state.q = ""; $("kw").value = "";
+      buildChips($("catChips"), cats, "cat");
+      render(); scrollToId("seckillTitle");
+    };
+  };
+  reader.readAsDataURL(file);
+});
+
+renderTasks();
+renderCart();
+renderGuess();
+renderMall();
+
+updateLedger();
+render();
+</script>
+</body>
+</html>
